@@ -6,13 +6,16 @@ Weatherly is a desktop weather application built with Python.
 
 - Search for cities by name
 - Display current temperature
+- Display current humidity
+- Display current apparent temperature
+- Display current wind speed
 
 ## Technologies
 
 - Python
 - CustomTkinter - graphical user interface
 - Open-Meteo API - city search and weather data
-- Requests - HTgTP requests
+- Requests - HTTP requests
 
 ## Installation
 
