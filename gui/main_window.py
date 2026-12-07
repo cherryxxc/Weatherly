@@ -45,13 +45,32 @@ class MainWindow(ctk.CTk):
             width=350,
             height=40)
 
-        self.status_label.pack(pady=(55, 20))
+        self.status_label.pack(pady=(30, 5))
 
         self.temperature_label = ctk.CTkLabel(self,
           text="Temperature: --",
           text_color="#202A35",)
 
-        self.temperature_label.pack(pady=(60, 20))
+        self.temperature_label.pack(pady=(30, 0))
+
+        self.humidity_label = ctk.CTkLabel(self,
+          text="Humidity: --",
+          text_color="#202A35",)
+
+        self.humidity_label.pack(pady=(10, 0))
+
+        self.feels_like_label = ctk.CTkLabel(self,
+          text="Feels like: --",
+          text_color="#202A35",)
+
+        self.feels_like_label.pack(pady=(10, 0))
+
+        self.wind_speed_label = ctk.CTkLabel(self,
+          text="Wind speed: --",
+          text_color="#202A35",)
+
+        self.wind_speed_label.pack(pady=(10, 0))
+
 
     def search_city(self):
         city = self.city_input.get().strip()
@@ -67,6 +86,9 @@ class MainWindow(ctk.CTk):
             return None
         else:
             self.temperature_label.configure(text=f"Temperature: --", text_color="#202A35")
+            self.humidity_label.configure(text=f"Humidity: --", text_color="#202A35")
+            self.feels_like_label.configure(text=f"Feels like: --", text_color="#202A35")
+            self.wind_speed_label.configure(text=f"Wind speed: --", text_color="#202A35")
             self.status_label.configure(text=f"Searching for {city}... ", text_color="green")
             self.city_input.delete(0, "end")
             location = find_city(city)
@@ -75,6 +97,9 @@ class MainWindow(ctk.CTk):
 
                 weather = get_weather(location["latitude"], location["longitude"])
                 self.temperature_label.configure(text=f"Temperature: {weather['temperature']}°C", text_color="#202A35")
+                self.humidity_label.configure(text=f"Humidity: {weather['humidity']}%", text_color="#202A35")
+                self.feels_like_label.configure(text=f"Feels like: {weather['feels_like']}°C", text_color="#202A35")
+                self.wind_speed_label.configure(text=f"Wind speed: {weather['wind_speed']}km/h", text_color="#202A35")
                 return weather
 
             else:
