@@ -7,3 +7,8 @@ print(get_weather(location["latitude"], location["longitude"]))
 
 
 
+cities = ["Canterbury", "Birmingham", "Tamworth"]
+temperatures = [13, 15, 16]
+
+for city, temperature in zip(cities, temperatures):
+    print(city, temperature)

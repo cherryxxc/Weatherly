@@ -5,11 +5,20 @@ Weatherly is a desktop weather application built with Python.
 ## Features
 
 - Search for cities by name
-- Display current temperature
-- Display current humidity
-- Display current apparent temperature
-- Display current wind speed
+- Display current weather conditions
+  - temperature
+  - humidity
+  - apparent temperature
+  - wind speed
 
+- Display a 24-hour hourly weather forecast:
+  - Hourly temperature
+  - Feels-like temperature
+  - Humidity
+  - Wind speed
+  - Weather codes
+- Horizontally scrollable hourly forecast cards
+- Automatically update weather information when searching for another city
 ## Technologies
 
 - Python

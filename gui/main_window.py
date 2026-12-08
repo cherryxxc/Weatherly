@@ -1,3 +1,5 @@
+
+
 import customtkinter as ctk
 from api.weather_api import find_city, get_weather
 
@@ -10,14 +12,14 @@ class MainWindow(ctk.CTk):
         self.geometry("900x600")
         self.configure(fg_color="#cecece")
 
-        self.heading = ctk.CTkLabel(
+        self.main_heading = ctk.CTkLabel(
             self,
             text="Weatherly",
             font=("Arial", 28, "bold"),
             text_color="#202A35",
 
         )
-        self.heading.pack(pady=(30,20))
+        self.main_heading.pack(pady=(30,20))
 
         self.city_input = ctk.CTkEntry(
             self,
@@ -71,6 +73,32 @@ class MainWindow(ctk.CTk):
 
         self.wind_speed_label.pack(pady=(10, 0))
 
+        self.hourly_frame = ctk.CTkFrame(self,
+          width=820,
+          height=350,
+          fg_color="#1E6BA8")
+        self.hourly_frame.pack(pady=20)
+        self.hourly_frame.pack_propagate(False)
+
+        self.heading = ctk.CTkLabel(self.hourly_frame,
+                                    text="Hourly Forecast",
+                                    font=("Arial", 28, "bold"),
+                                    width=300,
+                                    text_color="white")
+        self.heading.pack(anchor="nw", padx=15, pady=(5, 5))
+
+        self.cards_container = ctk.CTkScrollableFrame(self.hourly_frame,
+                                                      width=780,
+                                                      height=300,
+                                                      orientation="horizontal",
+                                                      )
+        self.cards_container.pack(padx=15, pady=5)
+
+
+
+
+
+
 
     def search_city(self):
         city = self.city_input.get().strip()
@@ -96,12 +124,57 @@ class MainWindow(ctk.CTk):
 
 
                 weather = get_weather(location["latitude"], location["longitude"])
+                for widget in self.cards_container.winfo_children():
+                    widget.destroy()
+
+                for time, temperature, feels_like, humidity, wind, code in zip(weather["time"],
+                                                                               weather["hourly_temperature"],
+                                                                               weather["hourly_feels_like"],
+                                                                               weather["hourly_humidity"],
+                                                                               weather["hourly_wind_speed"],
+                                                                               weather["hourly_weather_code"]):
+                    hour_card = ctk.CTkFrame(self.cards_container,
+                                             width=300,
+                                             height=260,
+                                             fg_color="#0c4572")
+                    hour_card.pack(side="left", padx=15)
+                    hour_card.pack_propagate(False)
+
+                    time_label = ctk.CTkLabel(hour_card,
+                                              text=time[-5:],
+                                              font=("Arial",28,"bold"))
+                    time_label.pack(pady=10)
+
+                    temperature_label = ctk.CTkLabel(hour_card,
+                                                     text=f"{temperature}°C",
+                                                     font=("Arial",28,"bold"))
+                    temperature_label.pack(pady=10)
+
+                    feels_like_label = ctk.CTkLabel(hour_card,
+                                                    text=f"Feels like {feels_like}°C",
+                                                    font=("Arial", 20, "bold"))
+                    feels_like_label.pack(pady=10)
+
+                    humidity_label = ctk.CTkLabel(hour_card,
+                                                  text=f"Humidity {humidity}%",
+                                                  font=("Arial", 20, "bold"))
+                    humidity_label.pack(pady=10)
+
+                    wind_label = ctk.CTkLabel(hour_card,
+                                              text=f"Wind speed {wind}km/h",
+                                              font=("Arial", 20, "bold"))
+                    wind_label.pack(pady=10)
+
+
                 self.temperature_label.configure(text=f"Temperature: {weather['temperature']}°C", text_color="#202A35")
                 self.humidity_label.configure(text=f"Humidity: {weather['humidity']}%", text_color="#202A35")
                 self.feels_like_label.configure(text=f"Feels like: {weather['feels_like']}°C", text_color="#202A35")
                 self.wind_speed_label.configure(text=f"Wind speed: {weather['wind_speed']}km/h", text_color="#202A35")
+
+
                 return weather
 
             else:
                 self.status_label.configure(text="City not found", text_color="red")
                 return None
+
