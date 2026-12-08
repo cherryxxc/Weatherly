@@ -2,6 +2,8 @@
 
 Weatherly is a desktop weather application built with Python.
 
+## Project version: v0.4
+
 ## Features
 
 - Search for cities by name
@@ -19,6 +21,11 @@ Weatherly is a desktop weather application built with Python.
   - Weather codes
 - Horizontally scrollable hourly forecast cards
 - Automatically update weather information when searching for another city
+
+- Display a 7-day daily weather forecast:
+  - Daily maximum and minimum temperatures
+  - Weekday and date formatting
+
 ## Technologies
 
 - Python

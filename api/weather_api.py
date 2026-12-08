@@ -34,6 +34,7 @@ def get_weather(latitude, longitude):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
         "forecast_hours": 24,
+        "forecast_days": 7,
         "timezone": "auto",
         "longitude" : longitude,
         "latitude" : latitude,
@@ -48,6 +49,11 @@ def get_weather(latitude, longitude):
             "relative_humidity_2m",
             "apparent_temperature",
             "wind_speed_10m",
+            "weather_code"
+        ],
+        "daily":[
+            "temperature_2m_max",
+            "temperature_2m_min",
             "weather_code"
         ]
 
@@ -64,7 +70,11 @@ def get_weather(latitude, longitude):
         "hourly_humidity": data["hourly"]["relative_humidity_2m"][0:24],
         "hourly_feels_like": data["hourly"]["apparent_temperature"][0:24],
         "hourly_wind_speed": data["hourly"]["wind_speed_10m"][0:24],
-        "hourly_weather_code": data["hourly"]["weather_code"][0:24]
+        "hourly_weather_code": data["hourly"]["weather_code"][0:24],
+        "daily_temperature_max": data["daily"]["temperature_2m_max"],
+        "daily_temperature_min": data["daily"]["temperature_2m_min"],
+        "daily_weather_code": data["daily"]["weather_code"],
+        "daily_time": data["daily"]["time"],
     }
 
     return weather

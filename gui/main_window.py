@@ -2,6 +2,7 @@
 
 import customtkinter as ctk
 from api.weather_api import find_city, get_weather
+import datetime
 
 class MainWindow(ctk.CTk):
 
@@ -39,7 +40,7 @@ class MainWindow(ctk.CTk):
             command=self.search_city
         )
 
-        self.search_button.pack(pady=(50, 20))
+        self.search_button.pack(pady=20)
 
         self.status_label = ctk.CTkLabel(self,
             text="",
@@ -47,13 +48,13 @@ class MainWindow(ctk.CTk):
             width=350,
             height=40)
 
-        self.status_label.pack(pady=(30, 5))
+        self.status_label.pack(pady=(10, 5))
 
         self.temperature_label = ctk.CTkLabel(self,
           text="Temperature: --",
           text_color="#202A35",)
 
-        self.temperature_label.pack(pady=(30, 0))
+        self.temperature_label.pack(pady=(10, 0))
 
         self.humidity_label = ctk.CTkLabel(self,
           text="Humidity: --",
@@ -94,7 +95,26 @@ class MainWindow(ctk.CTk):
                                                       )
         self.cards_container.pack(padx=15, pady=5)
 
+        self.daily_frame = ctk.CTkFrame(self,
+                                         width=820,
+                                         height=350,
+                                         fg_color="#1E6BA8")
+        self.daily_frame.pack(pady=20)
+        self.daily_frame.pack_propagate(False)
 
+        self.daily_heading = ctk.CTkLabel(self.daily_frame,
+                                    text="7-Day Forecast",
+                                    font=("Arial", 28, "bold"),
+                                    width=300,
+                                    text_color="white")
+        self.daily_heading.pack(anchor="nw", padx=15, pady=(5, 5))
+
+        self.daily_cards_container = ctk.CTkScrollableFrame(self.daily_frame,
+                                                      width=780,
+                                                      height=300,
+                                                      orientation="horizontal",
+                                                      )
+        self.daily_cards_container.pack(padx=15, pady=5)
 
 
 
@@ -164,6 +184,40 @@ class MainWindow(ctk.CTk):
                                               text=f"Wind speed {wind}km/h",
                                               font=("Arial", 20, "bold"))
                     wind_label.pack(pady=10)
+
+                for widget in self.daily_cards_container.winfo_children():
+                    widget.destroy()
+
+                for daily_time, temperature_max, temperature_min, daily_code in zip(weather["daily_time"],
+                                                                                   weather["daily_temperature_max"],
+                                                                                   weather["daily_temperature_min"],
+                                                                                   weather["daily_weather_code"]):
+                        daily_card = ctk.CTkFrame(self.daily_cards_container,
+                                                 width=300,
+                                                 height=260,
+                                                 fg_color="#0c4572")
+                        daily_card.pack(side="left", padx=15)
+                        daily_card.pack_propagate(False)
+
+                        daily_time_converted = datetime.datetime.strptime(daily_time, "%Y-%m-%d")
+
+                        daily_time_label = ctk.CTkLabel(daily_card,
+                                                  text=daily_time_converted.strftime("%A, %d %b"),
+                                                  font=("Arial", 28, "bold"))
+                        daily_time_label.pack(pady=10)
+
+                        max_temperature_label = ctk.CTkLabel(daily_card,
+                                                         text=f"{temperature_max}°C",
+                                                         font=("Arial", 28, "bold"))
+                        max_temperature_label.pack(pady=10)
+
+                        min_temperature_label = ctk.CTkLabel(daily_card,
+                                                        text=f"{temperature_min}°C",
+                                                        font=("Arial", 20, "bold"),
+                                                        text_color="grey")
+
+                        min_temperature_label.pack(pady=10)
+
 
 
                 self.temperature_label.configure(text=f"Temperature: {weather['temperature']}°C", text_color="#202A35")
