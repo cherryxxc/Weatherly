@@ -2,7 +2,7 @@
 
 Weatherly is a desktop weather application developed in Python using CustomTkinter. It allows users to search for cities, view current weather conditions, and access hourly and daily forecasts. Users can also save their favourite cities locally using an SQLite database.
 
-## Project version: v0.5
+## Project version: v0.6
 
 ## Features
 
@@ -18,7 +18,7 @@ Weatherly is a desktop weather application developed in Python using CustomTkint
   - Feels-like temperature
   - Humidity
   - Wind speed
-  - Weather codes
+  - Weather descriptions
 - Horizontally scrollable hourly forecast cards.
 - Automatically update weather information when searching for another city.
 
@@ -31,6 +31,9 @@ Weatherly is a desktop weather application developed in Python using CustomTkint
 - Load weather information for saved cities.
 - Store favourite cities locally using SQLite.
 - Display a message when the favourite list is empty.
+- Weather icons based on weather conditions.
+- Weather descriptions for current conditions and forecasts.
+
 ## Technologies
 
 - Python
@@ -54,6 +57,7 @@ Weatherly/
 ## Requirements
 - Python 3.x
 - pip
+- Internet connection
 
 ## Installation
 

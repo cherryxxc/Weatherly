@@ -13,7 +13,8 @@ def find_city(city):
     }
     response = requests.get(url, params=params)
     data = response.json()
-    if len(data["results"]) > 0:
+    results = data.get("results", [])
+    if len(results) > 0:
         location = data["results"][0]
         city_name = location["name"]
         country = location["country"]
@@ -30,6 +31,29 @@ def find_city(city):
         print("City not found")
         return None
 
+weather_codes = {
+    0:"Clear sky",
+    1:"Mainly clear",
+    2:"Partly cloudy",
+    3:"Overcast",
+    45:"Fog",
+    48:"Fog",
+    51:"Drizzle",
+    53:"Drizzle",
+    55:"Drizzle",
+    61:"Rain",
+    63:"Rain",
+    65:"Rain",
+    71:"Snow",
+    73:"Snow",
+    75:"Snow",
+    80:"Rain showers",
+    81:"Rain showers",
+    82:"Rain showers",
+    95:"Thunderstorm"
+
+}
+
 def get_weather(latitude, longitude):
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
@@ -42,7 +66,8 @@ def get_weather(latitude, longitude):
             "temperature_2m",
             "relative_humidity_2m",
             "apparent_temperature",
-            "wind_speed_10m"
+            "wind_speed_10m",
+            "weather_code"
         ],
         "hourly":[
             "temperature_2m",
@@ -66,6 +91,8 @@ def get_weather(latitude, longitude):
         "feels_like": data["current"]["apparent_temperature"],
         "wind_speed": data["current"]["wind_speed_10m"],
         "time": data["hourly"]["time"][0:24],
+        "current_weather_code": data["current"]["weather_code"],
+        "current_weather_description": weather_codes[data["current"]["weather_code"]],
         "hourly_temperature": data["hourly"]["temperature_2m"][0:24],
         "hourly_humidity": data["hourly"]["relative_humidity_2m"][0:24],
         "hourly_feels_like": data["hourly"]["apparent_temperature"][0:24],
@@ -78,3 +105,5 @@ def get_weather(latitude, longitude):
     }
 
     return weather
+
+
