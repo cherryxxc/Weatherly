@@ -1,8 +1,6 @@
 import datetime
-from time import strptime
 
-from api.weather_api import  find_city
-from api.weather_api import get_weather
+from api.weather_api import find_city, get_weather
 
 location = find_city("Birmingham")
 

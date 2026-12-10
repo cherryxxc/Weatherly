@@ -1,5 +1,5 @@
-from gui.main_window import MainWindow
 from database.database import create_table
+from gui.main_window import MainWindow
 
 if __name__ == "__main__":
 

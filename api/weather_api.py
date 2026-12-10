@@ -1,9 +1,12 @@
 import requests
 
 
-
-
 def find_city(city):
+
+    # Searches for a city using the Open-Meteo Geocoding API.
+    # Returns the city's name, country and geographical coordinates
+    # if a matching location is found.
+
     url = "https://geocoding-api.open-meteo.com/v1/search"
     params = {
     "name": city,
@@ -30,7 +33,7 @@ def find_city(city):
     else:
         print("City not found")
         return None
-
+# Maps Open-Meteo weather codes to readable weather descriptions.
 weather_codes = {
     0:"Clear sky",
     1:"Mainly clear",
@@ -55,6 +58,11 @@ weather_codes = {
 }
 
 def get_weather(latitude, longitude):
+
+    # Retrieves current weather conditions, a 24-hour hourly forecast
+    # and a seven-day forecast from the Open-Meteo API.
+    # Returns the weather information as a dictionary.
+    #
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
         "forecast_hours": 24,

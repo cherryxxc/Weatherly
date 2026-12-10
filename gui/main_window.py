@@ -1,13 +1,24 @@
 
-from PIL import Image
-import customtkinter as ctk
-from api.weather_api import find_city, get_weather, weather_codes
 import datetime
-from database.database import add_favourite, get_favourites, remove_favourite, create_table
+
+import customtkinter as ctk
+from PIL import Image
+
+from api.weather_api import find_city, get_weather, weather_codes
+from database.database import (
+    add_favourite,
+    get_favourites,
+    remove_favourite,
+)
+
+
 class MainWindow(ctk.CTk):
 
-
     def __init__(self):
+
+        # Initialises the main application window and its GUI components.
+
+
         super().__init__()
 
         self.title("Weatherly")
@@ -294,6 +305,9 @@ class MainWindow(ctk.CTk):
 
 
     def search_city(self):
+        # Searches for a city entered by the user. Validates the input, retrieves the city's location
+        # and displays its current weather and forecasts.
+
         city = self.city_input.get().strip()
         if not city:
 
@@ -339,6 +353,12 @@ class MainWindow(ctk.CTk):
                 return None
 
     def save_favourite(self):
+
+        # Adds the currently selected city to favourites
+        # or removes it if it has already been saved.
+        # Updates the favourite button and status message.
+
+
         if self.current_location is not None:
             favourites = get_favourites()
             already_saved = False
@@ -358,10 +378,21 @@ class MainWindow(ctk.CTk):
                 self.favourite_button.configure(text="♥", text_color="white")
 
     def show_favorites(self):
+
+        # Switches from the main weather screen to the favourites screen
+        # and loads the saved cities.
+
         self.main_frame.pack_forget()
         self.favorites_frame.pack(fill="both", expand=True)
         self.load_favorites()
+
     def load_favorites(self):
+
+        # Retrieves saved cities from the SQLite database
+        # and displays them in the favourites screen.
+        # Clears existing widgets before loading the updated list.
+
+
         favorites = get_favourites()
         for widget in self.favourite_cities_frame.winfo_children():
             widget.destroy()
@@ -398,6 +429,11 @@ class MainWindow(ctk.CTk):
             heart_button.pack(side="right", pady=5, padx=12)
 
     def delete_favourite(self, favourite_id):
+
+        # Removes a selected city from the favourites database.
+        # Updates the favourite button if the deleted city
+        # is currently displayed and refreshes the favourites list.
+
         favourites = get_favourites()
 
         for fav_id, city, country, latitude, longitude in favourites:
@@ -443,14 +479,21 @@ class MainWindow(ctk.CTk):
             self.favourite_button.configure(text="♥", text_color="white")
 
     def show_home(self):
+
+        # Returns the user from the favourites screen
+        # to the main weather screen.
+
         self.favorites_frame.pack_forget()
         self.main_frame.pack(fill="both", expand=True)
+
     def weather_icon(self, code):
+
+        # Returns the appropriate weather icon based on
+        # the weather code received from the Open-Meteo API.
+
         if code == 0 or code == 1:
             return self.sunny_image
-        elif code == 2 or code == 3:
-            return self.partly_cloudy_image
-        elif code == 45 or code == 48:
+        elif code == 2 or code == 3 or code == 45 or code == 48:
             return self.partly_cloudy_image
         elif code in range(51,68) or code in range(80,83):
             return self.rainy_image
@@ -461,8 +504,12 @@ class MainWindow(ctk.CTk):
         else:
             return None
 
-
     def display_weather(self, weather):
+
+        # Updates the interface with current weather conditions,
+        # hourly forecasts and the seven-day weather forecast.
+        # Displays weather icons and relevant weather information.
+
         for widget in self.cards_container.winfo_children():
             widget.destroy()
 
@@ -516,19 +563,19 @@ class MainWindow(ctk.CTk):
 
 
             text_feels_like_label = ctk.CTkLabel(weather_details_frame,
-                                            text=f"Feels like ",
+                                            text="Feels like ",
                                             text_color="white",
                                             font=("Arial", 18, "bold"))
             text_feels_like_label.grid(column=0, row=0, sticky="w")
 
             text_humidity_label = ctk.CTkLabel(weather_details_frame,
-                                          text=f"Humidity ",
+                                          text="Humidity ",
                                           text_color="white",
                                           font=("Arial", 18, "bold"))
             text_humidity_label.grid(column=0, row=1, sticky="w")
 
             text_wind_label = ctk.CTkLabel(weather_details_frame,
-                                      text=f"Wind speed",
+                                      text="Wind speed",
                                       text_color="white",
                                       font=("Arial", 18, "bold"))
             text_wind_label.grid(column=0, row=2, sticky="w")
