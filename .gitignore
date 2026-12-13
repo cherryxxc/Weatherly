@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .idea/
 *.db
+build/
+dist/
+installer/*.exe
+deployment/*.exe

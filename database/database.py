@@ -1,8 +1,10 @@
 import sqlite3
 from pathlib import Path
 
-database_folder = Path(__file__).parent
-database_file = database_folder / 'weatherly.db'
+database_folder = Path.home() / "AppData" / "Roaming" / "Weatherly"
+database_folder.mkdir(parents=True, exist_ok=True)
+
+database_file = database_folder / "weatherly.db"
 
 
 def create_table(db_path=database_file):

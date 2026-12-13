@@ -10,7 +10,9 @@ from database.database import (
     get_favourites,
     remove_favourite,
 )
+from pathlib import Path
 
+import sys
 
 class MainWindow(ctk.CTk):
 
@@ -211,28 +213,36 @@ class MainWindow(ctk.CTk):
 
         self.weather_description_label.pack(pady=(10,0))
 
+        if hasattr(sys, "_MEIPASS"):
+            icon_folder = Path(sys._MEIPASS)
+        else:
+            icon_folder = Path(__file__).parent.parent
+
+
+
+
         self.sunny_image= ctk.CTkImage(
-            light_image=Image.open("assets/weather/Sunny.png"),
+            light_image=Image.open(icon_folder / "assets" / "weather" / "Sunny.png"),
             size=(64,64)
         )
 
         self.partly_cloudy_image = ctk.CTkImage(
-            light_image=Image.open("assets/weather/PartlyCloudy.png"),
+            light_image=Image.open(icon_folder / "assets" / "weather" / "PartlyCloudy.png"),
             size=(64, 64)
         )
 
         self.rain_thunder_image = ctk.CTkImage(
-            light_image=Image.open("assets/weather/RainThunder.png"),
+            light_image=Image.open(icon_folder / "assets" / "weather" / "RainThunder.png"),
             size=(64, 64)
         )
 
         self.rainy_image = ctk.CTkImage(
-            light_image=Image.open("assets/weather/Rainy.png"),
+            light_image=Image.open(icon_folder / "assets" / "weather" / "Rainy.png"),
             size=(64, 64)
         )
 
         self.snowy_image = ctk.CTkImage(
-            light_image=Image.open("assets/weather/Snowy.png"),
+            light_image=Image.open(icon_folder / "assets" / "weather" / "Snowy.png"),
             size=(64, 64)
         )
 
